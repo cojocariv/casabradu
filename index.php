@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
             <article class="pack reveal">
                 <p class="pack-tag"><?= tr('Ai deja aparat') ?></p>
                 <h3><?= tr('Doar cafea') ?></h3>
-                <p><?= tr('Refill rapid: cialde Intenso + boabe Intenso 500 g. Compleezi stocul și gata.') ?></p>
+                <p><?= tr('Refill rapid: cialde Intenso + boabe Intenso 500 g. Completezi stocul și gata.') ?></p>
                 <ul class="pack-points">
                     <li><?= tr('Cialde Intenso') ?></li>
                     <li><?= tr('Boabe Intenso 500 g') ?></li>
