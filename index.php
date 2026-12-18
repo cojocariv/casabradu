@@ -11,8 +11,8 @@ $coffee = array_values(array_filter($products, static function (array $item): bo
 $iconica = product_by_slug('iconica');
 
 $page = 'acasa';
-$pageTitle = 'Cafea artizanală din Italia';
-$pageDescription = 'Cafea din Italia. La procurare, aparatul e gratuit în folosință. Livrare în toată Republica Moldova.';
+$pageTitle = 'Cafea din Italia cu aparat gratuit în Moldova';
+$pageDescription = 'Cialde, capsule și boabe de cafea din Italia. La procurare, aparatul de cafea e gratuit în folosință. Livrăm acasă sau la birou în toată Republica Moldova.';
 $pageImage = 'assets/img/hero-cafea.jpg';
 $pageImageAlt = 'Ceașcă de cafea Casa Bradu Caffè, cu boabe prăjite';
 $seoItems = seo_product_items($products);
@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="hero hero-bleed">
     <div class="hero-media">
-        <img src="<?= e(asset('assets/img/hero-cafea.jpg')) ?>?v=2" alt="<?= tr('Ceașcă de cafea cu lapte, boabe prăjite și frunze verzi') ?>" width="1600" height="1067">
+        <img fetchpriority="high" src="<?= e(asset('assets/img/hero-cafea.jpg')) ?>?v=2" alt="<?= tr('Ceașcă de cafea cu lapte, boabe prăjite și frunze verzi') ?>" width="1600" height="1067">
     </div>
     <div class="wrap hero-content reveal">
         <h1 class="hero-sell"><?= tr('Cafea din Italia. Aparat gratuit în folosință.') ?></h1>
@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
             <article class="pack reveal">
                 <p class="pack-tag"><?= tr('Ai deja aparat') ?></p>
                 <h3><?= tr('Doar cafea') ?></h3>
-                <p><?= tr('Refill rapid: cialde Intenso + boabe Intenso 500 g. Compleezi stocul și gata.') ?></p>
+                <p><?= tr('Refill rapid: cialde Intenso + boabe Intenso 500 g. Completezi stocul și gata.') ?></p>
                 <ul class="pack-points">
                     <li><?= tr('Cialde Intenso') ?></li>
                     <li><?= tr('Boabe Intenso 500 g') ?></li>
@@ -150,9 +150,9 @@ require __DIR__ . '/includes/header.php';
                 ?>
                 <article class="shop-item reveal">
                     <div class="shop-item-photo<?= $hoverImage !== '' && $hoverImage !== $mainImage ? ' has-hover' : '' ?>">
-                        <img class="shop-photo-main" src="<?= e(asset($mainImage)) ?>" alt="<?= tr($item['alt']) ?>" width="800" height="800" data-shop-main>
+                        <img loading="lazy" decoding="async" class="shop-photo-main" src="<?= e(asset($mainImage)) ?>" alt="<?= tr($item['alt']) ?>" width="800" height="800" data-shop-main>
                         <?php if ($hoverImage !== '' && $hoverImage !== $mainImage): ?>
-                            <img class="shop-photo-hover" src="<?= e(asset($hoverImage)) ?>" alt="" width="800" height="800" data-shop-hover aria-hidden="true">
+                            <img loading="lazy" decoding="async" class="shop-photo-hover" src="<?= e(asset($hoverImage)) ?>" alt="" width="800" height="800" data-shop-hover aria-hidden="true">
                         <?php endif; ?>
                     </div>
                     <div class="shop-item-body">
@@ -179,7 +179,7 @@ require __DIR__ . '/includes/header.php';
                 <a class="btn btn-dark" href="<?= e(url('despre.php')) ?>"><?= tr('Citește povestea') ?></a>
             </div>
             <div class="story-photo">
-                <img src="<?= e(asset('assets/img/poveste-cafea.jpg')) ?>" alt="<?= tr('Cafea cu lapte, servită într-un pahar înalt') ?>" width="1000" height="750">
+                <img loading="lazy" decoding="async" src="<?= e(asset('assets/img/poveste-cafea.jpg')) ?>" alt="<?= tr('Cafea cu lapte, servită într-un pahar înalt') ?>" width="1000" height="750">
             </div>
         </div>
     </div>
@@ -189,9 +189,9 @@ require __DIR__ . '/includes/header.php';
     <div class="wrap split">
         <div class="split-photo reveal">
             <?php if ($iconica !== null): ?>
-                <img src="<?= e(asset((string) $iconica['image'])) ?>" alt="<?= tr((string) $iconica['alt']) ?>" width="1200" height="900">
+                <img loading="lazy" decoding="async" src="<?= e(asset((string) $iconica['image'])) ?>" alt="<?= tr((string) $iconica['alt']) ?>" width="1200" height="900">
             <?php else: ?>
-                <img src="<?= e(asset('assets/img/aparat-cafea.jpg')) ?>" alt="<?= tr('Aparat de cafea pentru cialde') ?>" width="1200" height="900">
+                <img loading="lazy" decoding="async" src="<?= e(asset('assets/img/aparat-cafea.jpg')) ?>" alt="<?= tr('Aparat de cafea pentru cialde') ?>" width="1200" height="900">
             <?php endif; ?>
         </div>
         <div class="reveal">
@@ -232,7 +232,7 @@ require __DIR__ . '/includes/header.php';
             ?>
         </div>
         <figure class="offer-photo reveal">
-            <img src="<?= e(asset('assets/img/produs-boabe.jpg')) ?>" alt="<?= tr('Boabe de cafea prăjite, pregătite pentru măcinare') ?>" width="900" height="900">
+            <img loading="lazy" decoding="async" src="<?= e(asset('assets/img/produs-boabe.jpg')) ?>" alt="<?= tr('Boabe de cafea prăjite, pregătite pentru măcinare') ?>" width="900" height="900">
             <figcaption><?= tr('Aromă și un raport ideal între Arabica și Robusta.') ?></figcaption>
         </figure>
     </div>

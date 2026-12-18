@@ -70,9 +70,9 @@ require __DIR__ . '/includes/header.php';
                     }
                     ?>
                     <div class="shop-item-photo<?= $hoverImage !== '' && $hoverImage !== $mainImage ? ' has-hover' : '' ?>">
-                        <img class="shop-photo-main" src="<?= e(asset($mainImage)) ?>" alt="<?= tr($item['alt']) ?>" width="800" height="800" data-shop-main>
+                        <img loading="lazy" decoding="async" class="shop-photo-main" src="<?= e(asset($mainImage)) ?>" alt="<?= tr($item['alt']) ?>" width="800" height="800" data-shop-main>
                         <?php if ($hoverImage !== '' && $hoverImage !== $mainImage): ?>
-                            <img class="shop-photo-hover" src="<?= e(asset($hoverImage)) ?>" alt="" width="800" height="800" data-shop-hover aria-hidden="true">
+                            <img loading="lazy" decoding="async" class="shop-photo-hover" src="<?= e(asset($hoverImage)) ?>" alt="" width="800" height="800" data-shop-hover aria-hidden="true">
                         <?php endif; ?>
                     </div>
                     <div class="shop-item-body">

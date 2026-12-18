@@ -181,11 +181,24 @@ function seo_product_items(array $products): array
     foreach ($products as $product) {
         $slug = (string) ($product['slug'] ?? '');
         $prefix = lang() === 'ru' ? '/ru' : '';
+        $prices = [];
+        if (isset($product['pret']) && is_numeric($product['pret']) && (float) $product['pret'] > 0) {
+            $prices[] = round((float) $product['pret'], 2);
+        }
+        foreach ((array) ($product['variants'] ?? []) as $variant) {
+            if (is_array($variant) && isset($variant['pret']) && is_numeric($variant['pret']) && (float) $variant['pret'] > 0) {
+                $prices[] = round((float) $variant['pret'], 2);
+            }
+        }
+        $image = (string) ($product['image'] ?? '');
         $items[] = [
             'name' => t((string) ($product['title'] ?? '')),
             'url' => (($product['kind'] ?? '') === 'aparat' || $slug === 'aparate')
                 ? 'https://' . SITE_DOMAIN . $prefix . '/aparate.php#' . rawurlencode($slug)
                 : 'https://' . SITE_DOMAIN . $prefix . '/produse.php#' . $slug,
+            'description' => t((string) ($product['short'] ?? '')),
+            'image' => $image !== '' ? 'https://' . SITE_DOMAIN . '/' . str_replace(' ', '%20', ltrim($image, '/')) : '',
+            'prices' => $prices,
         ];
     }
 
@@ -305,6 +318,50 @@ function seo_graph(string $page, string $title, string $description, array $item
             'numberOfItems' => count($list),
             'itemListElement' => $list,
         ];
+    }
+
+    if (in_array($page, ['cafea', 'aparate'], true)) {
+        foreach ($items as $item) {
+            $prices = (array) ($item['prices'] ?? []);
+            if ($prices === [] || (string) ($item['url'] ?? '') === '') {
+                continue;
+            }
+            $low = min($prices);
+            $high = max($prices);
+            if ($low === $high) {
+                $offers = [
+                    '@type' => 'Offer',
+                    'url' => (string) $item['url'],
+                    'priceCurrency' => 'MDL',
+                    'price' => number_format($low, 2, '.', ''),
+                    'seller' => ['@id' => $orgId],
+                ];
+            } else {
+                $offers = [
+                    '@type' => 'AggregateOffer',
+                    'url' => (string) $item['url'],
+                    'priceCurrency' => 'MDL',
+                    'lowPrice' => number_format($low, 2, '.', ''),
+                    'highPrice' => number_format($high, 2, '.', ''),
+                    'offerCount' => count($prices),
+                ];
+            }
+            $product = [
+                '@type' => 'Product',
+                '@id' => (string) $item['url'] . '-product',
+                'name' => (string) ($item['name'] ?? ''),
+                'url' => (string) $item['url'],
+                'brand' => ['@type' => 'Brand', 'name' => SITE_NAME],
+                'offers' => $offers,
+            ];
+            if ((string) ($item['description'] ?? '') !== '') {
+                $product['description'] = (string) $item['description'];
+            }
+            if ((string) ($item['image'] ?? '') !== '') {
+                $product['image'] = (string) $item['image'];
+            }
+            $graph[] = $product;
+        }
     }
 
     $graph[] = $webPage;
