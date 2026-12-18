@@ -77,8 +77,8 @@ $schema = seo_graph($page, $fullTitle, $pageDescription, is_array($seoItems) ? $
 <header class="site-header">
     <div class="wrap header-inner">
         <a class="logo" href="<?= e(url()) ?>" aria-label="<?= e(SITE_NAME) ?>">
-            <img class="logo-dark" src="<?= e(asset('assets/img/logo-header.png?v=6')) ?>" alt="">
-            <img class="logo-light" src="<?= e(asset('assets/img/logo-header-white.png?v=6')) ?>" alt="" aria-hidden="true">
+            <img class="logo-dark" src="<?= e(asset('assets/img/logo-header.png?v=7')) ?>" alt="">
+            <img class="logo-light" src="<?= e(asset('assets/img/logo-header-white.png?v=7')) ?>" alt="" aria-hidden="true">
         </a>
         <div class="header-tools">
             <div class="lang-switch" aria-label="<?= lang() === 'ru' ? 'Язык' : 'Limbă' ?>">
