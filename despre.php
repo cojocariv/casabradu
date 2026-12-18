@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
     <div class="wrap split">
         <div class="split-photo">
-            <img src="<?= e(asset('assets/img/hero-cafea.jpg')) ?>" alt="<?= tr('Ceașcă de cafea cu model de frunză în spumă') ?>" width="1200" height="900">
+            <img loading="lazy" decoding="async" src="<?= e(asset('assets/img/hero-cafea.jpg')) ?>" alt="<?= tr('Ceașcă de cafea cu model de frunză în spumă') ?>" width="1200" height="900">
         </div>
         <div>
             <p class="kicker"><?= tr('Casa Bradu') ?></p>

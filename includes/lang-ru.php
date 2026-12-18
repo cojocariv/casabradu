@@ -6,6 +6,8 @@ return [
     'Cafea din Italia, cu aromă și un raport ideal între Arabica și Robusta. Livrăm în toată Republica Moldova. Aparate în comodat.' => 'Кофе из Италии с ароматом и идеальным соотношением арабики и робусты. Доставляем по всей Республике Молдова. Аппараты в безвозмездное пользование.',
     'Cafea din Italia, cu aromă și un raport ideal între Arabica și Robusta. Livrăm în toată Republica Moldova. Oferim aparate în comodat și aparate la vânzare.' => 'Кофе из Италии с ароматом и идеальным соотношением арабики и робусты. Доставляем по всей Республике Молдова. Предоставляем аппараты в пользование и аппараты в продаже.',
     'Cafea artizanală din Italia' => 'Кофе ручной обжарки из Италии',
+    'Cafea din Italia cu aparat gratuit în Moldova' => 'Кофе из Италии с бесплатным аппаратом в Молдове',
+    'Cialde, capsule și boabe de cafea din Italia. La procurare, aparatul de cafea e gratuit în folosință. Livrăm acasă sau la birou în toată Republica Moldova.' => 'Чалды, капсулы и зёрна кофе из Италии. При покупке аппарат бесплатно в пользование. Доставляем домой или в офис по всей Молдове.',
     'Cafea artizanală Casa Bradu Caffè, importată din Italia' => 'Кофе Casa Bradu Caffè из Италии',
     'Republica Moldova' => 'Республика Молдова',
     'Traseu' => 'Путь',

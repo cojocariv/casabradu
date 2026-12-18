@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
                             <div class="product-thumbs" role="group" aria-label="<?= e(t('Imagini produs')) ?>">
                                 <?php foreach ($gallery as $index => $path): ?>
                                     <button class="product-thumb<?= $index === 0 ? ' is-active' : '' ?>" type="button" data-machine-thumb="<?= e(asset($path)) ?>" aria-label="<?= e(t('Imagine') . ' ' . ($index + 1)) ?>">
-                                        <img src="<?= e(asset($path)) ?>" alt="" width="120" height="120">
+                                        <img loading="lazy" decoding="async" src="<?= e(asset($path)) ?>" alt="" width="120" height="120">
                                     </button>
                                 <?php endforeach; ?>
                             </div>

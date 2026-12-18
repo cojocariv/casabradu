@@ -7,9 +7,7 @@ require_once __DIR__ . '/bootstrap.php';
 $page = $page ?? 'acasa';
 $pageTitle = t($pageTitle ?? SITE_NAME);
 $pageDescription = t($pageDescription ?? SITE_DESCRIPTION);
-$fullTitle = $page === 'acasa'
-    ? t('Cafea artizanală din Italia') . ' · ' . SITE_NAME
-    : $pageTitle . ' · ' . SITE_NAME;
+$fullTitle = $pageTitle . ' · ' . SITE_NAME;
 $pageImage = $pageImage ?? 'assets/img/hero-cafea.jpg';
 $pageImageAlt = t($pageImageAlt ?? 'Cafea artizanală Casa Bradu Caffè, importată din Italia');
 $ogImage = 'https://' . SITE_DOMAIN . '/' . ltrim($pageImage, '/');
@@ -38,6 +36,8 @@ $schema = seo_graph($page, $fullTitle, $pageDescription, is_array($seoItems) ? $
     <meta name="description" content="<?= e($pageDescription) ?>">
     <?php if (!empty($noindex)): ?>
         <meta name="robots" content="noindex, follow">
+    <?php else: ?>
+        <meta name="robots" content="index, follow, max-image-preview:large">
     <?php endif; ?>
     <?php if (empty($noCanonical)): ?>
         <link rel="canonical" href="<?= e(canonical_url()) ?>">
@@ -65,7 +65,7 @@ $schema = seo_graph($page, $fullTitle, $pageDescription, is_array($seoItems) ? $
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Marck+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>?v=52">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>?v=53">
     <?php if ($page === 'acasa'): ?>
         <link rel="preload" as="image" href="<?= e(asset('assets/img/hero-cafea.jpg')) ?>?v=2">
     <?php endif; ?>

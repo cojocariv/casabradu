@@ -4,5 +4,10 @@ Disallow: /storage/
 Disallow: /admin.php
 Disallow: /admin-cont.php
 Disallow: /design.jpg
+Disallow: /cont-de-plata.php
+Disallow: /act-predare.php
+Disallow: /iesire.php
+Disallow: /google.php
+Disallow: /crm/
 
 Sitemap: https://casabradu.md/sitemap.xml
