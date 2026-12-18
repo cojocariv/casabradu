@@ -34,6 +34,7 @@ $schema = seo_graph($page, $fullTitle, $pageDescription, is_array($seoItems) ? $
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($fullTitle) ?></title>
     <meta name="description" content="<?= e($pageDescription) ?>">
+    <meta name="google-site-verification" content="OXZL7fzgN1SNeu03T6_45DMmqJ3UyaZH3t3goQgbRkQ">
     <?php if (!empty($noindex)): ?>
         <meta name="robots" content="noindex, follow">
     <?php else: ?>
