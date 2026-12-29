@@ -295,7 +295,8 @@ function product_catalog_items(): array
         'choice' => 'Ambalare',
         'options' => [
             ['key' => 'bucata', 'label' => 'Bucăți'],
-            ['key' => 'cutie', 'label' => 'Cutii'],
+            ['key' => 'cutie150', 'label' => 'Cutie 150 cialde', 'pret' => 1200, 'image' => 'assets/img/Marfa/cutie-deka-150.webp', 'hover_image' => 'assets/img/Marfa/cutie-deka-150.webp', 'offer_image' => 'assets/img/Marfa/cutie-deka-150.webp'],
+            ['key' => 'cutie100', 'label' => 'Cutie 100 cialde', 'pret' => 800, 'image' => 'assets/img/Marfa/cutie-deka-100.webp', 'hover_image' => 'assets/img/Marfa/cutie-deka-100.webp', 'offer_image' => 'assets/img/Marfa/cutie-deka-100.webp'],
         ],
     ],
     [
@@ -321,7 +322,8 @@ function product_catalog_items(): array
         'choice' => 'Ambalare',
         'options' => [
             ['key' => 'bucata', 'label' => 'Bucăți'],
-            ['key' => 'cutie', 'label' => 'Cutii'],
+            ['key' => 'cutie150', 'label' => 'Cutie 150 cialde', 'pret' => 1200, 'image' => 'assets/img/Marfa/cutie-intenso-150.webp', 'hover_image' => 'assets/img/Marfa/cutie-intenso-150.webp', 'offer_image' => 'assets/img/Marfa/cutie-intenso-150.webp'],
+            ['key' => 'cutie100', 'label' => 'Cutie 100 cialde', 'pret' => 800, 'image' => 'assets/img/Marfa/cutie-intenso-100.webp', 'hover_image' => 'assets/img/Marfa/cutie-intenso-100.webp', 'offer_image' => 'assets/img/Marfa/cutie-intenso-100.webp'],
         ],
     ],
     [
