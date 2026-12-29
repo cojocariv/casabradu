@@ -26,40 +26,33 @@ require __DIR__ . '/includes/header.php';
     <div class="hero-media">
         <img fetchpriority="high" src="<?= e(asset('assets/img/hero-cafea.jpg')) ?>?v=2" alt="<?= tr('Ceașcă de cafea cu lapte, boabe prăjite și frunze verzi') ?>" width="1600" height="1067">
     </div>
-    <div class="wrap hero-content reveal">
-        <h1 class="hero-sell"><?= tr('Cafea din Italia. Aparat gratuit în folosință.') ?></h1>
-        <p class="lede"><?= tr('La procurarea cafelei de la Casa Bradu, aparatul e 0 lei în folosință. Livrăm în toată Moldova — acasă sau la birou.') ?></p>
-        <div class="hero-actions">
-            <a class="btn btn-light" href="#pachete"><?= tr('Alege pachetul') ?></a>
-            <a class="btn btn-ghost" href="#produse"><?= tr('Comandă cafea') ?></a>
+    <div class="wrap hero-grid">
+        <div class="hero-content reveal">
+            <p class="hero-kicker"><?= tr('Import Italia') ?> · <?= tr('Livrare în țară') ?></p>
+            <h1 class="hero-sell"><?= tr('Cafea din Italia. Aparat gratuit în folosință.') ?></h1>
+            <p class="lede"><?= tr('La procurarea cafelei de la Casa Bradu, aparatul e 0 lei în folosință. Livrăm în toată Moldova — acasă sau la birou.') ?></p>
+            <div class="hero-actions">
+                <a class="btn btn-light" href="#pachete"><?= tr('Alege pachetul') ?></a>
+                <a class="btn btn-ghost" href="#produse"><?= tr('Comandă cafea') ?></a>
+            </div>
         </div>
+        <aside class="hero-card reveal" aria-label="<?= tr('Aparat gratuit') ?>">
+            <p class="hero-card-label"><?= tr('Aparat gratuit') ?></p>
+            <p class="hero-card-title"><?= tr('Aparat 0 lei în folosință') ?></p>
+            <a class="hero-card-link" href="#pachete"><?= tr('Alege pachetul') ?> <span aria-hidden="true">→</span></a>
+        </aside>
     </div>
 </section>
 
-<section class="trust" aria-label="<?= tr('De ce Casa Bradu') ?>">
-    <div class="wrap">
-        <ul class="features">
-            <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13 16 8l10 5-10 5L6 13z"/><path d="M6 13v8l10 5 10-5v-8"/><path d="M16 18v8"/></svg>
-                <span><?= tr('Import Italia') ?></span>
-            </li>
-            <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c4.2 0 7 4.4 7 10s-2.8 10-7 10-7-4.4-7-10 2.8-10 7-10z"/><path d="M16 8.5c1 4.2 1 10.8 0 15"/></svg>
-                <span><?= tr('Raport ideal') ?></span>
-            </li>
-            <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13h12v5a6 6 0 0 1-12 0v-5z"/><path d="M20 15h2.2a2.8 2.8 0 0 1 0 5.6H20"/><path d="M12 9.5c.4 1 .4 1.6 0 2.5M16.5 8.5c.4 1 .4 1.6 0 2.5"/></svg>
-                <span><?= tr('Aromă') ?></span>
-            </li>
-            <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s7-6.4 7-13a7 7 0 1 0-14 0c0 6.6 7 13 7 13z"/><path d="M16 11.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
-                <span><?= tr('Livrare în țară') ?></span>
-            </li>
-            <li>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22V10h16v12"/><path d="M11 22v3h10v-3"/><path d="M12 14h8M12 17h8"/></svg>
-                <span><?= tr('Aparat gratuit') ?></span>
-            </li>
-        </ul>
+<section class="ticker" aria-label="<?= tr('De ce Casa Bradu') ?>">
+    <div class="ticker-track">
+        <?php foreach ([false, true] as $dup): ?>
+            <ul class="ticker-list"<?= $dup ? ' aria-hidden="true"' : '' ?>>
+                <?php foreach (['Import Italia', 'Raport ideal', 'Aromă', 'Livrare în țară', 'Aparat gratuit'] as $label): ?>
+                    <li><?= tr($label) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endforeach; ?>
     </div>
 </section>
 
