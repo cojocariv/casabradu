@@ -74,6 +74,9 @@ require __DIR__ . '/includes/header.php';
                         <?php if ($hoverImage !== '' && $hoverImage !== $mainImage): ?>
                             <img loading="lazy" decoding="async" class="shop-photo-hover" src="<?= e(asset($hoverImage)) ?>" alt="" width="800" height="800" data-shop-hover aria-hidden="true">
                         <?php endif; ?>
+                        <?php if ((float) ($item['reducere_2'] ?? 0) > 0): ?>
+                            <span class="shop-badge">−<?= e((string) (int) $item['reducere_2']) ?> <?= tr('lei') ?> <?= tr('la 1 kg') ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="shop-item-body">
                         <p class="kicker"><?= tr($item['kicker']) ?></p>
