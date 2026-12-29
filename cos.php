@@ -179,7 +179,7 @@ require __DIR__ . '/includes/header.php';
                             $pretLabel = ($money = lei($pretBani)) === 'la confirmare' ? t('la confirmare') : $money;
                             $sumaLabel = ($money = lei($row['suma'] ?? null)) === 'la confirmare' ? t('la confirmare') : $money;
                             ?>
-                            <tr class="cart-row" data-price-bani="<?= $pretBani === null ? '' : (int) $pretBani ?>">
+                            <tr class="cart-row" data-price-bani="<?= $pretBani === null ? '' : (int) $pretBani ?>" data-discount2-bani="<?= (int) ($row['reducere_2'] ?? 0) ?>">
                                 <td><?= tr($line['titlu']) ?></td>
                                 <td>
                                     <input class="cart-qty" form="cart-update" name="qty[<?= e($line['slug']) ?>]" type="number" min="0" max="999" step="1" value="<?= (int) $line['cantitate'] ?>" inputmode="numeric" aria-label="<?= e(t('Cantitate') . ' ' . t($line['titlu'])) ?>">

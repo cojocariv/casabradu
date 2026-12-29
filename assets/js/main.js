@@ -264,7 +264,11 @@
                     return;
                 }
 
-                var sum = price * qty;
+                var disc = parseInt(row.getAttribute('data-discount2-bani'), 10);
+                if (isNaN(disc) || disc < 0) {
+                    disc = 0;
+                }
+                var sum = price * qty - Math.floor(qty / 2) * disc;
                 sumCell.textContent = formatLei(sum);
                 if (qty > 0) {
                     hasPricedQty = true;

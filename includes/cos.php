@@ -248,6 +248,7 @@ function cart_lines(): array
             'titlu' => product_line_title($item, $choice),
             'cantitate' => $qty,
             'pret' => (is_numeric($pret) && (float) $pret >= 0) ? round((float) $pret, 2) : null,
+            'reducere_2' => (float) ($item['reducere_2'] ?? 0),
             'image' => product_choice_offer_image($item, $choice),
         ];
     }
@@ -484,6 +485,13 @@ function buy_form(string $slug, string $back, string $buttonClass = 'btn btn-dar
             <input type="hidden" name="optiune" value="<?= e($selected['key']) ?>">
         <?php endif; ?>
         <p class="buy-price"><?= e(product_price_label($selected['pret'] ?? null)) ?></p>
+        <?php if ((float) ($item['reducere_2'] ?? 0) > 0): ?>
+            <?php
+            $dis = (float) $item['reducere_2'];
+            $two = is_numeric($selected['pret'] ?? null) ? product_money(2 * (float) $selected['pret'] - $dis) : null;
+            ?>
+            <p class="buy-price-deal"><?= e(t('2 pachete (1 kg)')) ?>: <strong><?= e($two !== null ? str_replace(' lei', ' ' . t('lei'), $two) : t('reducere') . ' ' . str_replace(' lei', ' ' . t('lei'), product_money($dis))) ?></strong><?= $two !== null ? ' <span>(' . e(t('reducere')) . ' ' . e(product_money($dis)) . ')</span>' : '' ?></p>
+        <?php endif; ?>
         <label class="sr-only" for="cant-<?= e($field) ?>"><?= tr('Cantitate') ?></label>
         <input id="cant-<?= e($field) ?>" name="cantitate" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">
         <button class="<?= e($buttonClass) ?>" type="submit"><?= tr('Adaugă în coș') ?></button>
