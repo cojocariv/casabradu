@@ -2857,3 +2857,6 @@ body.has-cookie-banner .wa-chat {
 
 .wa-chat-toggle { background: rgb(31, 143, 76); }
 .wa-chat-toggle:hover { background: rgb(36, 156, 84); }
+
+.buy-price-deal { margin: -0.25rem 0 0.75rem; font-size: 0.95rem; color: var(--forest); }
+.buy-price-deal span { color: #8a6a3a; }

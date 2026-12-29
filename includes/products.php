@@ -247,6 +247,7 @@ function product_catalog_items(): array
             'Pentru râșniță',
         ],
         'pret' => null,
+        'reducere_2' => 100,
     ],
     [
         'slug' => 'boabe-delicato',
@@ -269,6 +270,7 @@ function product_catalog_items(): array
             'Pentru râșniță',
         ],
         'pret' => null,
+        'reducere_2' => 110,
     ],
     [
         'slug' => 'cialde-deka',

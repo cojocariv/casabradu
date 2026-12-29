@@ -30,7 +30,8 @@ function invoice_table(array $lines): array
         }
         $pret = $line['pret'] ?? null;
         $pretBani = (is_numeric($pret) && (float) $pret >= 0) ? (int) round(((float) $pret) * 100) : null;
-        $sum = $pretBani === null ? null : $pretBani * $qty;
+        $reducere = (int) round(((float) ($line['reducere_2'] ?? 0)) * 100);
+        $sum = $pretBani === null ? null : $pretBani * $qty - intdiv($qty, 2) * max(0, $reducere);
         if ($sum === null) {
             $complete = false;
         } else {
@@ -41,6 +42,7 @@ function invoice_table(array $lines): array
             'cantitate' => $qty,
             'pret' => $pretBani,
             'suma' => $sum,
+            'reducere_2' => max(0, $reducere),
         ];
     }
 
