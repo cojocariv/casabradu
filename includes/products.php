@@ -295,7 +295,8 @@ function product_catalog_items(): array
         'choice' => 'Ambalare',
         'options' => [
             ['key' => 'bucata', 'label' => 'Bucăți'],
-            ['key' => 'cutie', 'label' => 'Cutii'],
+            ['key' => 'cutie150', 'label' => 'Cutie 150 cialde', 'pret' => 1200],
+            ['key' => 'cutie100', 'label' => 'Cutie 100 cialde', 'pret' => 800],
         ],
     ],
     [
@@ -321,7 +322,8 @@ function product_catalog_items(): array
         'choice' => 'Ambalare',
         'options' => [
             ['key' => 'bucata', 'label' => 'Bucăți'],
-            ['key' => 'cutie', 'label' => 'Cutii'],
+            ['key' => 'cutie150', 'label' => 'Cutie 150 cialde', 'pret' => 1200],
+            ['key' => 'cutie100', 'label' => 'Cutie 100 cialde', 'pret' => 800],
         ],
     ],
     [
