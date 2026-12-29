@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="ticker" aria-label="<?= tr('De ce Casa Bradu') ?>">
     <div class="ticker-track">
-        <?php foreach ([false, true] as $dup): ?>
+        <?php foreach ([false, true, true, true, true, true, true, true] as $dup): ?>
             <ul class="ticker-list"<?= $dup ? ' aria-hidden="true"' : '' ?>>
                 <?php foreach (['Import Italia', 'Raport ideal', 'Aromă', 'Livrare în țară', 'Aparat gratuit'] as $label): ?>
                     <li><?= tr($label) ?></li>
