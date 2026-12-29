@@ -488,9 +488,19 @@ function buy_form(string $slug, string $back, string $buttonClass = 'btn btn-dar
         <?php if ((float) ($item['reducere_2'] ?? 0) > 0): ?>
             <?php
             $dis = (float) $item['reducere_2'];
-            $two = is_numeric($selected['pret'] ?? null) ? product_money(2 * (float) $selected['pret'] - $dis) : null;
+            $unit = is_numeric($selected['pret'] ?? null) ? (float) $selected['pret'] : null;
             ?>
-            <p class="buy-price-deal"><?= e(t('2 pachete (1 kg)')) ?>: <strong><?= e($two !== null ? str_replace(' lei', ' ' . t('lei'), $two) : t('reducere') . ' ' . str_replace(' lei', ' ' . t('lei'), product_money($dis))) ?></strong><?= $two !== null ? ' <span>(' . e(t('reducere')) . ' ' . e(product_money($dis)) . ')</span>' : '' ?></p>
+            <div class="buy-deal">
+                <span class="buy-deal-tag"><?= e(t('Ofertă 1 kg')) ?></span>
+                <p class="buy-deal-line">
+                    <span class="buy-deal-label"><?= e(t('2 pachete (1 kg)')) ?></span>
+                    <?php if ($unit !== null): ?>
+                        <s><?= e(str_replace(' lei', ' ' . t('lei'), product_money(2 * $unit))) ?></s>
+                        <strong><?= e(str_replace(' lei', ' ' . t('lei'), product_money(2 * $unit - $dis))) ?></strong>
+                    <?php endif; ?>
+                </p>
+                <p class="buy-deal-save"><?= e(t('Economisești')) ?> <?= e(str_replace(' lei', ' ' . t('lei'), product_money($dis))) ?></p>
+            </div>
         <?php endif; ?>
         <label class="sr-only" for="cant-<?= e($field) ?>"><?= tr('Cantitate') ?></label>
         <input id="cant-<?= e($field) ?>" name="cantitate" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">

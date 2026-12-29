@@ -2858,9 +2858,6 @@ body.has-cookie-banner .wa-chat {
 .wa-chat-toggle { background: rgb(31, 143, 76); }
 .wa-chat-toggle:hover { background: rgb(36, 156, 84); }
 
-.buy-price-deal { flex: 0 0 100%; width: 100%; margin: -0.25rem 0 0.75rem; font-size: 0.95rem; color: var(--forest); }
-.buy-price-deal span { color: #8a6a3a; }
-
 /* ===== Design nou: inspirat din Red Rooster și Cartwheel =====
    Titluri serif subțiri cu majuscule, etichete mono, colțuri mai drepte,
    poză mare în prima pagină cu card plutitor, bandă derulantă. */
@@ -3066,4 +3063,68 @@ h2 {
     .hero-card { display: none; }
     .hero-media::after { height: 100%; background: linear-gradient(180deg, transparent 20%, rgba(8, 18, 14, 0.78) 100%); }
     .hero-bleed h1, .hero-bleed h1.hero-sell { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+}
+
+.buy-deal {
+    flex: 0 0 100%;
+    width: 100%;
+    position: relative;
+    margin: 6px 0 14px;
+    padding: 16px 16px 12px;
+    border: 1.5px dashed var(--brick);
+    border-radius: var(--radius-sm);
+    background: #fdf0e6;
+    color: var(--forest);
+}
+
+.buy-deal-tag {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.buy-deal-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+}
+
+.buy-deal .buy-deal-label { font-weight: 600; font-size: 0.95rem; }
+.buy-deal-line s { color: #8d7a6a; font-size: 0.95rem; }
+.buy-deal-line strong { color: var(--brick); font-size: 1.5rem; line-height: 1.1; font-family: var(--font-serif); font-weight: 600; font-variant-numeric: lining-nums; font-size-adjust: 0.5; }
+
+.buy-deal .buy-deal-save {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brick);
+}
+
+.shop-item-photo { position: relative; }
+
+.shop-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
 }
