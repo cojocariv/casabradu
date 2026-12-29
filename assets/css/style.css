@@ -2813,3 +2813,318 @@ body.has-cookie-banner .wa-chat {
         justify-content: center;
     }
 }
+
+/* Liquid Glass (assets/vendor/liquid-glass): culorile butoanelor.
+   Biblioteca ia culoarea de fundal ca tentă a sticlei, de aceea aici sunt culori pline. */
+.btn-dark,
+.nav .btn-dark {
+    background: rgb(40, 90, 72);
+    color: #f7f3ea;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+    --glass-tone: dark;
+    --glass-bright: 0.8;
+    --glass-blur: 3;
+    --glass-shade: 0.25;
+}
+
+.nav .btn-dark::after { display: none; }
+
+.nav .btn-dark:hover,
+.btn-dark:hover { background: rgb(46, 100, 81); }
+
+.pack-featured .btn-dark {
+    background: rgb(255, 255, 255);
+    color: var(--forest);
+    --glass-tone: light;
+    --glass-bright: 1.3;
+    --glass-shade: 0.1;
+}
+
+.pack-featured .btn-dark:hover { background: rgb(255, 250, 243); }
+
+/* Butonul din antet: aceeași culoare sus și după derulare (biblioteca citește culoarea o dată) */
+.page-acasa .site-header:not(.is-scrolled) .nav .btn-dark,
+.page-acasa .site-header:not(.is-scrolled) .nav .btn-dark:hover {
+    background: rgb(40, 90, 72);
+    color: #f7f3ea;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+}
+
+.btn-send { background: rgb(224, 148, 69); }
+.btn-send:hover { background: rgb(214, 136, 55); }
+
+.wa-chat-toggle { background: rgb(31, 143, 76); }
+.wa-chat-toggle:hover { background: rgb(36, 156, 84); }
+
+/* ===== Design nou: inspirat din Red Rooster și Cartwheel =====
+   Titluri serif subțiri cu majuscule, etichete mono, colțuri mai drepte,
+   poză mare în prima pagină cu card plutitor, bandă derulantă. */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-ext-300-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/dm-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DM Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/dm-mono-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "DM Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/dm-mono-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+    --font-serif: "Cormorant Garamond", Lora, Georgia, serif;
+    --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --cream: #f7f2ea;
+    --card: #fffaf3;
+    --brick: #8c2431;
+    --radius: 10px;
+    --radius-sm: 6px;
+}
+
+h1, h2, h3, .hero-card-title { font-size-adjust: 0.5; font-weight: 500; letter-spacing: 0; font-variant-numeric: lining-nums; }
+
+h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.08;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+.kicker,
+.eyebrow,
+.pack-tag,
+.hero-kicker {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+}
+
+.section-lead {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* meniu: etichete mono, ca la Red Rooster */
+.nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* prima pagină: titlu mare, subțire, majuscule + card plutitor */
+.hero-bleed { padding-bottom: 56px; }
+.hero-media::after { height: 70%; background: linear-gradient(180deg, transparent 0%, rgba(8, 18, 14, 0.72) 100%); }
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 48px;
+}
+
+.hero-grid .hero-content { padding-top: 0; max-width: 44rem; }
+
+.hero-kicker {
+    margin: 0 0 14px;
+    text-transform: uppercase;
+    color: rgba(247, 243, 234, 0.85);
+}
+
+.hero-bleed h1,
+.hero-bleed h1.hero-sell {
+    max-width: 15ch;
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size-adjust: none;
+    font-size: clamp(2.6rem, 5.6vw, 4.9rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+}
+
+.hero-bleed .lede { max-width: 40ch; }
+
+.hero-card {
+    flex: 0 0 auto;
+    width: min(20rem, 100%);
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--forest);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.hero-card p { margin: 0; }
+
+.hero-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brick);
+    margin-bottom: 8px !important;
+}
+
+.hero-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 16px !important;
+    font-size-adjust: 0.5;
+}
+
+.hero-card-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+
+/* bandă derulantă în loc de iconițe */
+.ticker {
+    background: var(--forest);
+    color: #f1e7d0;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 380s linear infinite;
+}
+
+.ticker-list {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ticker-list li {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ticker-list li::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin: 0 28px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+}
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .hero-media img { animation: none; }
+}
+
+/* carduri cu colțuri mai drepte, fără umbre moi */
+.product-card,
+.pack,
+.hero-card {
+    border-radius: var(--radius);
+}
+
+.product-card img,
+.product-card-media,
+.pack img {
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 800px) {
+    .hero-grid { flex-direction: column; align-items: flex-start; }
+    .hero-bleed { min-height: 0; padding-top: 190px; padding-bottom: 32px; }
+    .hero-card { display: none; }
+    .hero-media::after { height: 100%; background: linear-gradient(180deg, transparent 20%, rgba(8, 18, 14, 0.78) 100%); }
+    .hero-bleed h1, .hero-bleed h1.hero-sell { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+}
+
+.buy-deal {
+    flex: 0 0 100%;
+    width: 100%;
+    position: relative;
+    margin: 6px 0 14px;
+    padding: 16px 16px 12px;
+    border: 1.5px dashed var(--brick);
+    border-radius: var(--radius-sm);
+    background: #fdf0e6;
+    color: var(--forest);
+}
+
+.buy-deal-tag {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.buy-deal-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+}
+
+.buy-deal .buy-deal-label { font-weight: 600; font-size: 0.95rem; }
+.buy-deal-line s { color: #8d7a6a; font-size: 0.95rem; }
+.buy-deal-line strong { color: var(--brick); font-size: 1.5rem; line-height: 1.1; font-family: var(--font-serif); font-weight: 600; font-variant-numeric: lining-nums; font-size-adjust: 0.5; }
+
+.buy-deal .buy-deal-save {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brick);
+}
+
+.shop-item-photo { position: relative; }
+
+.shop-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}

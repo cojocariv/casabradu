@@ -248,6 +248,7 @@ function cart_lines(): array
             'titlu' => product_line_title($item, $choice),
             'cantitate' => $qty,
             'pret' => (is_numeric($pret) && (float) $pret >= 0) ? round((float) $pret, 2) : null,
+            'reducere_2' => (float) ($item['reducere_2'] ?? 0),
             'image' => product_choice_offer_image($item, $choice),
         ];
     }
@@ -281,14 +282,14 @@ function cart_pack_defs(): array
             'flash' => 'Pachetul Acasă a fost adăugat în coș: aparat în folosință + cafea.',
             'lines' => [
                 ['slug' => 'iconica', 'option' => 'comodat', 'qty' => 1],
-                ['slug' => 'cialde-intenso', 'option' => 'cutie', 'qty' => 1],
+                ['slug' => 'cialde-intenso', 'option' => 'cutie100', 'qty' => 1],
             ],
         ],
         'refill' => [
             'label' => 'Pachet Refill',
             'flash' => 'Pachetul Refill a fost adăugat în coș.',
             'lines' => [
-                ['slug' => 'cialde-intenso', 'option' => 'cutie', 'qty' => 1],
+                ['slug' => 'cialde-intenso', 'option' => 'cutie100', 'qty' => 1],
                 ['slug' => 'boabe-intenso', 'option' => '', 'qty' => 1],
             ],
         ],
@@ -484,6 +485,23 @@ function buy_form(string $slug, string $back, string $buttonClass = 'btn btn-dar
             <input type="hidden" name="optiune" value="<?= e($selected['key']) ?>">
         <?php endif; ?>
         <p class="buy-price"><?= e(product_price_label($selected['pret'] ?? null)) ?></p>
+        <?php if ((float) ($item['reducere_2'] ?? 0) > 0): ?>
+            <?php
+            $dis = (float) $item['reducere_2'];
+            $unit = is_numeric($selected['pret'] ?? null) ? (float) $selected['pret'] : null;
+            ?>
+            <div class="buy-deal">
+                <span class="buy-deal-tag"><?= e(t('Ofertă 1 kg')) ?></span>
+                <p class="buy-deal-line">
+                    <span class="buy-deal-label"><?= e(t('2 pachete (1 kg)')) ?></span>
+                    <?php if ($unit !== null): ?>
+                        <s><?= e(str_replace(' lei', ' ' . t('lei'), product_money(2 * $unit))) ?></s>
+                        <strong><?= e(str_replace(' lei', ' ' . t('lei'), product_money(2 * $unit - $dis))) ?></strong>
+                    <?php endif; ?>
+                </p>
+                <p class="buy-deal-save"><?= e(t('Economisești')) ?> <?= e(str_replace(' lei', ' ' . t('lei'), product_money($dis))) ?></p>
+            </div>
+        <?php endif; ?>
         <label class="sr-only" for="cant-<?= e($field) ?>"><?= tr('Cantitate') ?></label>
         <input id="cant-<?= e($field) ?>" name="cantitate" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">
         <button class="<?= e($buttonClass) ?>" type="submit"><?= tr('Adaugă în coș') ?></button>

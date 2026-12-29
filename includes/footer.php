@@ -91,6 +91,8 @@
         </button>
     </div>
 <?php endif; ?>
+<script src="<?= e(asset('assets/vendor/liquid-glass/liquid-glass.min.js')) ?>?v=1" defer></script>
+<script src="<?= e(asset('assets/js/glass-init.js')) ?>?v=1" defer></script>
 <script src="<?= e(asset('assets/js/main.js')) ?>?v=10" defer></script>
 </body>
 </html>
